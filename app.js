@@ -82,11 +82,12 @@
       nums: [['안건', '0건']]
     },
     bible: {
-      name: '성경통독', tag: '웹앱',
+      name: '성경통독', tag: '웹앱 2종',
       title: '라이브 정상',
-      desc: '365일 연대기순 통독표에 해설·원어·묵상이 들어 있어요. 테마 5종, 링크만 있으면 열려요.',
-      nums: [['일수', '365'], ['테마', '5종'], ['상태', '정상']],
-      link: 'https://hyejiyou524-cmd.github.io/bible-reading-2027/'
+      desc: '성경통독(연대기) 365일 앱과 성경 가이드(창세기 1~50장) 앱 두 가지가 모두 열려 있어요.',
+      nums: [['통독표', '365일'], ['성경 가이드', '창세기 50장'], ['상태', '정상']],
+      link: 'https://hyejiyou524-cmd.github.io/bible-reading-2027/',
+      link2: 'https://hyejiyou524-cmd.github.io/bible-guide/'
     },
     review: {
       name: '리뷰·포인트', tag: '쿠팡',
@@ -111,7 +112,7 @@
   var pins = $$('.pin');
   var detail = $('#partDetail');
   var pdName = $('#pdName'), pdTag = $('#pdTag'), pdTitle = $('#pdTitle'),
-      pdDesc = $('#pdDesc'), pdNums = $('#pdNums'), pdLink = $('#pdLink');
+      pdDesc = $('#pdDesc'), pdNums = $('#pdNums'), pdLink = $('#pdLink'), pdLink2 = $('#pdLink2');
 
   function closeDetail() {
     if (!detail) { return; }
@@ -146,6 +147,17 @@
     } else {
       pdLink.hidden = true;
       pdLink.removeAttribute('href');
+    }
+
+    if (pdLink2) {
+      if (part.link2) {
+        pdLink2.href = part.link2;
+        pdLink2.hidden = false;
+        pdLink2.textContent = '성경 가이드 열기 ↗';
+      } else {
+        pdLink2.hidden = true;
+        pdLink2.removeAttribute('href');
+      }
     }
 
     detail.hidden = false;
