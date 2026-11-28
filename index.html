@@ -1,0 +1,259 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=1">
+<title>Gyuri Office · 귤이 비서실</title>
+<meta name="description" content="귤이 비서실 — 4개 파트가 돌아가는 작은 오피스. 오피스·회의실·작업실·현황·메모.">
+<meta name="theme-color" content="#F4F3F1">
+<meta name="color-scheme" content="light">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="귤이 비서실">
+<meta name="format-detection" content="telephone=no">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="assets/icon-180.png">
+<link rel="icon" type="image/png" href="assets/icon-192.png">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="app">
+
+  <header class="topbar">
+    <div class="brand">
+      <div class="logo" aria-hidden="true">ㄱ<i class="logo-dot"></i></div>
+      <div class="brand-text">
+        <h1>Gyuri Office</h1>
+        <p>귤이 본부 · 4개 파트 가동 중</p>
+      </div>
+    </div>
+    <div class="live"><span class="live-dot"></span>LIVE</div>
+  </header>
+
+  <div class="tabs-wrap">
+    <nav class="tabs" role="tablist" aria-label="귤이 비서실 탭">
+      <button role="tab" id="tab-office" aria-controls="panel-office" aria-selected="true" data-tab="office">오피스</button>
+      <button role="tab" id="tab-meeting" aria-controls="panel-meeting" aria-selected="false" data-tab="meeting">회의실</button>
+      <button role="tab" id="tab-workshop" aria-controls="panel-workshop" aria-selected="false" data-tab="workshop">작업실</button>
+      <button role="tab" id="tab-status" aria-controls="panel-status" aria-selected="false" data-tab="status">현황</button>
+      <button role="tab" id="tab-memo" aria-controls="panel-memo" aria-selected="false" data-tab="memo">메모</button>
+    </nav>
+  </div>
+
+  <main>
+
+    <!-- 오피스 -->
+    <section class="panel" id="panel-office" role="tabpanel" aria-labelledby="tab-office">
+      <div class="card status">
+        <span class="pill-badge">Workspace</span>
+        <h2>4개 파트가 가동 중이에요</h2>
+        <p>공간이나 파트를 탭하면 최근 진행 현황을 바로 볼 수 있어요.</p>
+      </div>
+
+      <div class="chips">
+        <button class="chip chip-dark" id="motionToggle" aria-pressed="true"><i class="m-dot"></i><span class="m-label">모션 ON</span></button>
+        <span class="chip">가동 4파트</span>
+        <span class="chip">Lv.3 귤이</span>
+      </div>
+
+      <div class="card office-card">
+        <div class="stage motion" id="stage">
+          <img src="assets/office-3d.jpg" alt="귤이 비서실 3D 오피스 — 지휘실, 대회의실, 작업 데스크, 라운지" width="1204" height="1189" decoding="async">
+          <button class="pin" data-part="hq" aria-pressed="false" style="left:52.1%;top:24%">지휘실</button>
+          <button class="pin" data-part="meeting" aria-pressed="false" style="left:23%;top:40%">대회의실</button>
+          <button class="pin" data-part="bible" aria-pressed="false" style="left:74%;top:28.3%">성경통독</button>
+          <button class="pin" data-part="review" aria-pressed="false" style="left:56.2%;top:51.5%">리뷰·포인트</button>
+          <button class="pin" data-part="contest" aria-pressed="false" style="left:33.3%;top:66%">체험단실</button>
+          <button class="pin" data-part="lounge" aria-pressed="false" style="left:84.5%;top:65%">라운지</button>
+        </div>
+        <p class="stage-hint">핀을 탭하면 이 파트의 최근 현황이 열려요</p>
+      </div>
+
+      <div class="card part-detail" id="partDetail" hidden aria-live="polite">
+        <div class="pd-head"><i class="pd-dot"></i><span id="pdName"></span><span class="pd-tag" id="pdTag"></span></div>
+        <p class="pd-title" id="pdTitle"></p>
+        <p class="pd-desc" id="pdDesc"></p>
+        <div class="pd-nums" id="pdNums"></div>
+        <a class="pd-link" id="pdLink" hidden href="#" target="_blank" rel="noopener">앱 열기</a>
+        <button class="pd-close" id="pdClose" type="button">닫기</button>
+      </div>
+    </section>
+
+    <!-- 회의실 -->
+    <section class="panel" id="panel-meeting" role="tabpanel" aria-labelledby="tab-meeting" hidden>
+      <div class="sec-head">
+        <h2 class="sec">결정을 기다리는 안건</h2>
+        <span class="sec-sub">3건</span>
+      </div>
+
+      <article class="card mtg">
+        <div class="mtg-top"><span class="tag">보류</span><span class="mtg-meta">결정 대기</span></div>
+        <h3>성경통독 · 개역개정 본문 링크</h3>
+        <p>해설·원어·묵상만으로도 돌아가요. 본문까지 붙이려면 사용 허락과 비용 확인이 먼저예요.</p>
+        <div class="opts">
+          <div class="opt"><i>A</i><span><b>본문 링크 달기</b> — 읽기 허락 확인 후 진행</span></div>
+          <div class="opt"><i>B</i><span><b>무료 읽기 페이지로 연결</b> — 비용 없이 이동만</span></div>
+          <div class="opt"><i>C</i><span><b>지금은 그대로</b> — 해설·원어·묵상만 유지</span></div>
+        </div>
+      </article>
+
+      <article class="card mtg">
+        <div class="mtg-top"><span class="tag check">확인 필요</span><span class="mtg-meta">응모 전</span></div>
+        <h3>아이폰 케이스 체험단 기종</h3>
+        <p>기종을 먼저 정해 두면 당첨 뒤 교환 요청을 줄일 수 있어요. 응모 전에 한 번만 알려 주세요.</p>
+      </article>
+
+      <article class="card mtg">
+        <div class="mtg-top"><span class="tag cmp">비교 중</span><span class="mtg-meta">후보 2~3곳</span></div>
+        <h3>크리스마스 파인다이닝 장소</h3>
+        <p>판교·분당권 후보를 예약 가능 여부와 코스 구성으로 비교하고 있어요. 날짜와 인원만 정해지면 바로 예약 문의까지 준비해 둘게요.</p>
+      </article>
+
+      <div class="card last-card">
+        <p>안건을 정해 주시면 바로 실행할게요.<br>정하지 않아도 알아서 굴러가는 것들은 작업실에서 계속 돌아가요.</p>
+      </div>
+    </section>
+
+    <!-- 작업실 -->
+    <section class="panel" id="panel-workshop" role="tabpanel" aria-labelledby="tab-workshop" hidden>
+      <div class="sec-head">
+        <h2 class="sec">매일 돌아가는 루틴</h2>
+        <span class="sec-sub">4개 자동화</span>
+      </div>
+
+      <article class="card rt">
+        <div class="rt-time">07:00<small>매일</small></div>
+        <div class="rt-body">
+          <div class="rt-top"><h3>아침 날씨·나들이 브리핑</h3><span class="st done">발송 완료</span></div>
+          <p>기온·강수·미세먼지와 오늘 다녀올 만한 곳 한 줄을 함께 보내요.</p>
+          <p class="rt-last">최근 · 아침 기온·미세먼지 안내</p>
+        </div>
+      </article>
+
+      <article class="card rt">
+        <div class="rt-time">10:00<small>매일</small></div>
+        <div class="rt-body">
+          <div class="rt-top"><h3>지그재그·SSG 체험단</h3><span class="st done">실행 완료</span></div>
+          <p>새 체험단을 확인해 조건이 맞는 것만 응모해요. 카카오·무신사는 빼 두었어요.</p>
+          <p class="rt-last">최근 · 지그재그 누적 111건 · SSG 누적 36건</p>
+        </div>
+      </article>
+
+      <article class="card rt">
+        <div class="rt-time">14:00<small>매일</small></div>
+        <div class="rt-body">
+          <div class="rt-top"><h3>쿠팡 데일리 리뷰</h3><span class="st done">실행 완료</span></div>
+          <p>대기 중인 건을 이어서 작성해요. 문체·사실 확인 규칙은 그대로 지켜요.</p>
+          <p class="rt-last">최근 · 누적 177건 · 대기 47건</p>
+        </div>
+      </article>
+
+      <article class="card rt">
+        <div class="rt-time">22:00<small>매일</small></div>
+        <div class="rt-body">
+          <div class="rt-top"><h3>밤 날씨·옷차림 브리핑</h3><span class="st soon">예정</span></div>
+          <p>내일 아침 기온과 옷차림을 미리 정리해 두는 시간이에요.</p>
+          <p class="rt-last">다음 실행 · 오늘 22:00</p>
+        </div>
+      </article>
+    </section>
+
+    <!-- 현황 -->
+    <section class="panel" id="panel-status" role="tabpanel" aria-labelledby="tab-status" hidden>
+      <div class="sec-head">
+        <h2 class="sec">오늘의 숫자</h2>
+        <span class="sec-sub">2026-11-28 기준</span>
+      </div>
+
+      <div class="card kpi">
+        <div class="kpi-label"><span>쿠팡 리뷰</span><span class="pill-badge">누적 점수</span></div>
+        <div class="big">33,163<em>점</em></div>
+        <div class="bar" aria-hidden="true"><span style="width:79%"></span></div>
+        <div class="kpi-row">
+          <div class="kpi-cell"><b>177건</b><span>작성 누적</span></div>
+          <div class="kpi-cell"><b>47건</b><span>대기</span></div>
+          <div class="kpi-cell"><b>79%</b><span>진행률</span></div>
+        </div>
+      </div>
+
+      <div class="duo">
+        <div class="card kpi">
+          <div class="kpi-label"><span>지그재그</span></div>
+          <div class="big" style="font-size:26px">111<em>건</em></div>
+          <p class="kpi-note">체험단 응모 누적</p>
+        </div>
+        <div class="card kpi">
+          <div class="kpi-label"><span>SSG</span></div>
+          <div class="big" style="font-size:26px">36<em>건</em></div>
+          <p class="kpi-note">체험단 응모 누적</p>
+        </div>
+      </div>
+
+      <div class="card bible-card">
+        <div class="bible-top">
+          <span class="live-mini"><i class="live-dot"></i>정상</span>
+          <h3>성경통독(연대기)</h3>
+        </div>
+        <p class="bible-desc">2027년 1년 1독 · 365일 연대기순 · 테마 5종</p>
+        <a class="link-btn" href="https://hyejiyou524-cmd.github.io/bible-reading-2027/" target="_blank" rel="noopener">
+          <span>웹앱 바로가기</span><span class="arrow" aria-hidden="true">↗</span>
+        </a>
+      </div>
+
+      <div class="card last-card">
+        <p>이름·연락처 같은 개인정보 없이 수치만 담았어요.<br>숫자는 2026-11-28 기준이에요.</p>
+      </div>
+    </section>
+
+    <!-- 메모 -->
+    <section class="panel" id="panel-memo" role="tabpanel" aria-labelledby="tab-memo" hidden>
+      <div class="sec-head">
+        <h2 class="sec">내 메모</h2>
+        <span class="sec-sub">이 기기에만 저장</span>
+      </div>
+
+      <form class="card memo-form" id="memoForm" autocomplete="off">
+        <input type="text" id="memoTitle" placeholder="제목" maxlength="60" aria-label="메모 제목">
+        <textarea id="memoContent" placeholder="내용을 적어 두세요" maxlength="500" aria-label="메모 내용"></textarea>
+        <button class="btn-add" type="submit">메모 추가</button>
+      </form>
+
+      <div class="memo-list" id="memoList"></div>
+      <div class="empty" id="memoEmpty">아직 적어 둔 메모가 없어요.<br>위에 적고 추가를 누르면 여기에 쌓여요.</div>
+
+      <div class="sec-head" style="margin-top:6px">
+        <h2 class="sec">귤이 메모 보드</h2>
+        <span class="sec-sub">제가 챙기는 것</span>
+      </div>
+
+      <div class="card board">
+        <div class="bd">
+          <div class="bd-date">12/01</div>
+          <div class="bd-body"><b>SSG 리뷰 재개</b><p>리뷰 작성 재개일. 그날 대기 건부터 정리해요.</p></div>
+        </div>
+        <div class="bd">
+          <div class="bd-date">12/08<small>경</small></div>
+          <div class="bd-body"><b>네이버페이 한달사용리뷰 감시</b><p>한달 사용 리뷰 조건이 열리는 시기예요.</p></div>
+        </div>
+        <div class="bd">
+          <div class="bd-date wait">대기</div>
+          <div class="bd-body"><b>네이버페이 1:1 문의 답변</b><p>답변이 오면 바로 알려 드려요.</p></div>
+        </div>
+        <div class="bd">
+          <div class="bd-date wait">검토</div>
+          <div class="bd-body"><b>성경통독 Day 334 보완</b><p>본문과 해설이 하루 어긋나 보여 고칠지 정하면 돼요.</p></div>
+        </div>
+      </div>
+
+      <div class="card last-card">
+        <p>내 메모는 이 브라우저의 저장소에만 남고 어디로도 보내지 않아요.</p>
+      </div>
+    </section>
+
+  </main>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>
