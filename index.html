@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=1">
 <title>귤이 룸</title>
-<meta name="description" content="귤이 룸 — 5개 파트가 돌아가는 작은 공간. 오피스·회의실·작업실·현황·메모.">
+<meta name="description" content="귤이 룸 — 4개 파트가 돌아가는 작은 공간. 오피스·회의실·작업실·현황.">
 <meta name="theme-color" content="#F4F3F1">
 <meta name="color-scheme" content="light">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -25,7 +25,7 @@
       <div class="logo" aria-hidden="true">ㄱ<i class="logo-dot"></i></div>
       <div class="brand-text">
         <h1>귤이 룸</h1>
-        <p>귤이 본부 · 5개 파트 가동 중</p>
+        <p>귤이 본부 · 4개 파트 가동 중</p>
       </div>
     </div>
     <div class="live"><span class="live-dot"></span>LIVE</div>
@@ -37,7 +37,6 @@
       <button role="tab" id="tab-meeting" aria-controls="panel-meeting" aria-selected="false" data-tab="meeting">회의실</button>
       <button role="tab" id="tab-workshop" aria-controls="panel-workshop" aria-selected="false" data-tab="workshop">작업실</button>
       <button role="tab" id="tab-status" aria-controls="panel-status" aria-selected="false" data-tab="status">현황</button>
-      <button role="tab" id="tab-memo" aria-controls="panel-memo" aria-selected="false" data-tab="memo">메모</button>
     </nav>
   </div>
 
@@ -47,13 +46,13 @@
     <section class="panel" id="panel-office" role="tabpanel" aria-labelledby="tab-office">
       <div class="card status">
         <span class="pill-badge">Workspace</span>
-        <h2>5개 파트가 가동 중이에요</h2>
+        <h2>4개 파트가 가동 중이에요</h2>
         <p>공간이나 파트를 탭하면 최근 진행 현황을 바로 볼 수 있어요.</p>
       </div>
 
       <div class="chips">
         <button class="chip chip-dark" id="motionToggle" aria-pressed="true"><i class="m-dot"></i><span class="m-label">모션 ON</span></button>
-        <span class="chip">가동 5파트</span>
+        <span class="chip">가동 4파트</span>
         <span class="chip">Lv.3 귤이</span>
       </div>
 
@@ -221,59 +220,6 @@
 
       <div class="card last-card">
         <p>이름·연락처 같은 개인정보 없이 수치만 담았어요.<br>숫자는 2026-12-03 21:40 기준이에요.</p>
-      </div>
-    </section>
-
-    <!-- 메모 -->
-    <section class="panel" id="panel-memo" role="tabpanel" aria-labelledby="tab-memo" hidden>
-      <div class="sec-head">
-        <h2 class="sec">내 메모</h2>
-        <span class="sec-sub">이 기기에만 저장</span>
-      </div>
-
-      <form class="card memo-form" id="memoForm" autocomplete="off">
-        <input type="text" id="memoTitle" placeholder="제목" maxlength="60" aria-label="메모 제목">
-        <textarea id="memoContent" placeholder="내용을 적어 두세요" maxlength="500" aria-label="메모 내용"></textarea>
-        <button class="btn-add" type="submit">메모 추가</button>
-      </form>
-
-      <div class="memo-list" id="memoList"></div>
-      <div class="empty" id="memoEmpty">아직 적어 둔 메모가 없어요.<br>위에 적고 추가를 누르면 여기에 쌓여요.</div>
-
-      <div class="sec-head" style="margin-top:6px">
-        <h2 class="sec">귤이 메모 보드</h2>
-        <span class="sec-sub">제가 챙기는 것</span>
-      </div>
-
-      <div class="card board">
-        <div class="bd">
-          <div class="bd-date">12/03</div>
-          <div class="bd-body"><b>성경 가이드 66권 완결</b><p>1,189장·묵상 질문 3,694개까지 끝내고 운영 중이에요(구약 39·신약 27).</p></div>
-        </div>
-        <div class="bd">
-          <div class="bd-date">12/03</div>
-          <div class="bd-body"><b>성경 바로보기 완성</b><p>84쪽 PDF와 웹앱(1,189장 장별 요약·연표·지도 2종)을 함께 올렸어요.</p></div>
-        </div>
-        <div class="bd">
-          <div class="bd-date">12/06</div>
-          <div class="bd-body"><b>지그재그 체험단 발표</b><p>09:00 발표래요. 누적 167건·당첨 0건이라 이번 결과를 같이 볼게요.</p></div>
-        </div>
-        <div class="bd">
-          <div class="bd-date">12/08<small>경</small></div>
-          <div class="bd-body"><b>네이버페이 한달사용리뷰 감시</b><p>한달 사용 리뷰 조건이 열리는 시기예요.</p></div>
-        </div>
-        <div class="bd">
-          <div class="bd-date wait">대기</div>
-          <div class="bd-body"><b>SSG 리뷰 재개 여부</b><p>12월 한도가 풀렸어요. 재개할지만 알려 주세요.</p></div>
-        </div>
-        <div class="bd">
-          <div class="bd-date wait">대기</div>
-          <div class="bd-body"><b>네이버페이 1:1 문의 답변</b><p>답변이 오면 바로 알려 드려요.</p></div>
-        </div>
-      </div>
-
-      <div class="card last-card">
-        <p>내 메모는 이 브라우저의 저장소에만 남고 어디로도 보내지 않아요.</p>
       </div>
     </section>
 

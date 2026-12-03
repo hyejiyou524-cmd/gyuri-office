@@ -4,9 +4,9 @@
 
 ## 구성
 
-- `index.html` — 화면 구조 (오피스 · 회의실 · 작업실 · 현황 · 메모)
+- `index.html` — 화면 구조 (오피스 · 회의실 · 작업실 · 현황)
 - `styles.css` — 화이트 카드 UI, 아이폰 세이프에어리어 대응
-- `app.js` — 탭 전환, 파트 핀, 모션 토글, 내 메모(`localStorage`)
+- `app.js` — 탭 전환, 파트 핀, 모션 토글
 - `manifest.webmanifest`, `assets/icon-*.png` — 홈 화면에 추가할 때 쓰는 앱 정보와 아이콘
 - `assets/office-3d.jpg` — 아이소메트릭 3D 오피스 일러스트 (라벨은 HTML 핀으로 얹음)
 
@@ -18,6 +18,5 @@
 
 ## 저장되는 것
 
-- 내 메모는 그 브라우저의 `localStorage`에만 남습니다 (`gyuri-office:memos:v1`).
-- 모션 설정도 기기에만 저장됩니다 (`gyuri-office:motion:v1`).
+- 모션 설정만 기기에 저장됩니다 (`gyuri-office:motion:v1`).
 - 서버로 보내는 데이터는 없습니다.

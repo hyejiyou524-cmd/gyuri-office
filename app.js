@@ -73,7 +73,7 @@
       name: '지휘실', tag: '총괄',
       title: '대기 중인 안건이 모두 정리됐어요',
       desc: '정해 주신 내용대로 각 파트와 작업실 루틴이 순조롭게 돌아가고 있어요.',
-      nums: [['가동 파트', '5개'], ['대기 안건', '0건'], ['레벨', 'Lv.3']]
+      nums: [['가동 파트', '4개'], ['대기 안건', '0건'], ['레벨', 'Lv.3']]
     },
     meeting: {
       name: '대회의실', tag: '정리 완료',
@@ -178,88 +178,4 @@
   });
   $('#pdClose').addEventListener('click', closeDetail);
 
-  /* ── 내 메모 ─────────────────────────────────── */
-  var MEMO_KEY = 'gyuri-office:memos:v1';
-  var memos = store.get(MEMO_KEY, []);
-  if (!Array.isArray(memos)) { memos = []; }
-
-  var list = $('#memoList'), empty = $('#memoEmpty'), form = $('#memoForm');
-  var titleInput = $('#memoTitle'), contentInput = $('#memoContent');
-
-  function stamp(iso) {
-    var d = new Date(iso);
-    if (isNaN(d.getTime())) { return ''; }
-    return (d.getMonth() + 1) + '월 ' + d.getDate() + '일 ' +
-      String(d.getHours()).padStart(2, '0') + ':' + String(d.getMinutes()).padStart(2, '0');
-  }
-
-  function save() { store.set(MEMO_KEY, memos); }
-
-  function render() {
-    list.innerHTML = '';
-    memos.forEach(function (m) {
-      var row = document.createElement('div');
-      row.className = 'memo' + (m.done ? ' done' : '');
-
-      var check = document.createElement('button');
-      check.type = 'button';
-      check.className = 'memo-check';
-      check.setAttribute('aria-label', m.done ? '완료 취소' : '완료로 표시');
-      check.textContent = '✓';
-      check.addEventListener('click', function () {
-        m.done = !m.done;
-        save(); render();
-      });
-
-      var body = document.createElement('div');
-      body.className = 'memo-body';
-      var b = document.createElement('b');
-      b.textContent = m.title || '(제목 없음)';
-      body.appendChild(b);
-      if (m.content) {
-        var p = document.createElement('p');
-        p.textContent = m.content;
-        body.appendChild(p);
-      }
-      var meta = document.createElement('div');
-      meta.className = 'memo-meta';
-      meta.textContent = stamp(m.at) + (m.done ? ' · 완료' : '');
-      body.appendChild(meta);
-
-      var del = document.createElement('button');
-      del.type = 'button';
-      del.className = 'memo-del';
-      del.setAttribute('aria-label', '메모 삭제');
-      del.textContent = '×';
-      del.addEventListener('click', function () {
-        memos = memos.filter(function (x) { return x.id !== m.id; });
-        save(); render();
-      });
-
-      row.appendChild(check);
-      row.appendChild(body);
-      row.appendChild(del);
-      list.appendChild(row);
-    });
-    empty.hidden = memos.length > 0;
-  }
-
-  form.addEventListener('submit', function (e) {
-    e.preventDefault();
-    var title = (titleInput.value || '').trim();
-    var content = (contentInput.value || '').trim();
-    if (!title && !content) { titleInput.focus(); return; }
-    memos.unshift({
-      id: 'm' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6),
-      title: title || content.slice(0, 24),
-      content: title ? content : '',
-      done: false,
-      at: new Date().toISOString()
-    });
-    save(); render();
-    form.reset();
-    titleInput.focus();
-  });
-
-  render();
 })();
