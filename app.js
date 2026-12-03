@@ -73,7 +73,7 @@
       name: '지휘실', tag: '총괄',
       title: '대기 중인 안건이 모두 정리됐어요',
       desc: '정해 주신 내용대로 각 파트와 작업실 루틴이 순조롭게 돌아가고 있어요.',
-      nums: [['가동 파트', '4개'], ['대기 안건', '0건'], ['레벨', 'Lv.3']]
+      nums: [['가동 파트', '5개'], ['대기 안건', '0건'], ['레벨', 'Lv.3']]
     },
     meeting: {
       name: '대회의실', tag: '정리 완료',
@@ -82,37 +82,41 @@
       nums: [['안건', '0건']]
     },
     bible: {
-      name: '성경통독', tag: '웹앱 2종',
-      title: '라이브 정상',
-      desc: '성경통독(연대기) 365일 앱과 성경 가이드(창세기 1~50장) 앱 두 가지가 모두 열려 있어요.',
-      nums: [['통독표', '365일'], ['성경 가이드', '창세기 50장'], ['상태', '정상']],
-      link: 'https://hyejiyou524-cmd.github.io/bible-reading-2027/',
-      link2: 'https://hyejiyou524-cmd.github.io/bible-guide/'
+      name: '성경통독', tag: '웹앱 3종',
+      title: '세 앱 모두 라이브 정상',
+      desc: '성경통독(연대기) 365일, 성경 가이드 66권 1,189장, 성경 바로보기 66권 한 장 정리 — 세 앱 모두 열려 있어요.',
+      nums: [['통독표', '365일'], ['성경 가이드', '1,189장'], ['바로보기', '84쪽']],
+      links: [
+        ['성경통독(연대기) 앱 열기 ↗', 'https://hyejiyou524-cmd.github.io/bible-reading-2027/'],
+        ['성경 가이드 앱 열기 ↗', 'https://hyejiyou524-cmd.github.io/bible-guide/'],
+        ['성경 바로보기 앱 열기 ↗', 'https://hyejiyou524-cmd.github.io/bible-overview/']
+      ]
     },
     review: {
       name: '리뷰·포인트', tag: '쿠팡',
-      title: '33,163점 · 대기 47건',
-      desc: '14:00 데일리 리뷰로 대기 건을 이어서 쓰고 있어요. 문체·사실 확인 규칙은 그대로 지켜요.',
-      nums: [['누적', '177건'], ['대기', '47건'], ['진행률', '79%']]
+      title: '36,570점 · 대기 34건',
+      desc: '14:00 데일리 리뷰로 대기 건을 이어서 쓰고 있어요. 리뷰 랭킹 136,604등. 문체·사실 확인 규칙은 그대로 지켜요.',
+      nums: [['누적', '205건'], ['대기', '34건'], ['진행률', '86%']]
     },
     contest: {
       name: '체험단실', tag: '매일 10:00',
-      title: '오늘 응모 완료',
+      title: '오늘 신규 9건 응모',
       desc: '지그재그·SSG 무료 체험단을 확인해 조건이 맞는 것만 응모해요(아이폰 16 프로 맥스 기준 반영). 카카오·무신사는 빼 두었어요.',
-      nums: [['지그재그', '111건'], ['SSG', '36건']]
+      nums: [['지그재그', '167건'], ['SSG', '40건']]
     },
     lounge: {
       name: '라운지', tag: '쉼',
       title: '잠깐 쉬어가는 자리',
-      desc: '오늘 22:00에 내일 옷차림 브리핑이 도착해요. 그 전에 따뜻한 차 한 잔 어떠세요?',
-      nums: [['다음 브리핑', '22:00']]
+      desc: '매일 22:00에 내일 옷차림 브리핑이 도착해요. 그 전에 따뜻한 차 한 잔 어떠세요?',
+      nums: [['밤 브리핑', '22:00']]
     }
   };
 
   var pins = $$('.pin');
   var detail = $('#partDetail');
   var pdName = $('#pdName'), pdTag = $('#pdTag'), pdTitle = $('#pdTitle'),
-      pdDesc = $('#pdDesc'), pdNums = $('#pdNums'), pdLink = $('#pdLink'), pdLink2 = $('#pdLink2');
+      pdDesc = $('#pdDesc'), pdNums = $('#pdNums'),
+      pdLinks = [$('#pdLink'), $('#pdLink2'), $('#pdLink3')];
 
   function closeDetail() {
     if (!detail) { return; }
@@ -140,25 +144,18 @@
       pdNums.appendChild(d);
     });
 
-    if (part.link) {
-      pdLink.href = part.link;
-      pdLink.hidden = false;
-      pdLink.textContent = '성경통독 앱 열기 ↗';
-    } else {
-      pdLink.hidden = true;
-      pdLink.removeAttribute('href');
-    }
-
-    if (pdLink2) {
-      if (part.link2) {
-        pdLink2.href = part.link2;
-        pdLink2.hidden = false;
-        pdLink2.textContent = '성경 가이드 열기 ↗';
+    pdLinks.forEach(function (a, i) {
+      if (!a) { return; }
+      var l = (part.links || [])[i];
+      if (l) {
+        a.href = l[1];
+        a.hidden = false;
+        a.textContent = l[0];
       } else {
-        pdLink2.hidden = true;
-        pdLink2.removeAttribute('href');
+        a.hidden = true;
+        a.removeAttribute('href');
       }
-    }
+    });
 
     detail.hidden = false;
     pins.forEach(function (p) {

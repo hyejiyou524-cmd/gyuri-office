@@ -198,6 +198,7 @@ button{font:inherit;color:inherit}
 .duo{display:flex;gap:10px}
 .duo>.card{flex:1;min-width:0}
 .kpi-note{margin:2px 0 0;font-size:10.5px;color:var(--ink-3);font-weight:600}
+.kpi-foot{margin:11px 0 0;font-size:10.5px;color:var(--ink-3);font-weight:600;line-height:1.4}
 .bible-card{padding:17px 18px}
 .bible-top{display:flex;align-items:center;gap:8px}
 .bible-top h3{margin:0;font-size:14px;font-weight:800;letter-spacing:-0.02em}
